@@ -1,0 +1,12 @@
+name: Build Samsung Keyboard port
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe mirrors
+        run: python3 fetch_apk.py; ls -la
